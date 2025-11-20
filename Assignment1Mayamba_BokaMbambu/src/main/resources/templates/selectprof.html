@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<link rel="stylesheet" type="text/css"  th:href="@{/css/selectprof.css}"/>
+
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>Select Professor</h1>
+	
+	<div th:if="${professor != null}">
+    <h2>Professor Details</h2>
+    <p th:text="${'ID: ' + professor.id}"></p>
+    <p th:text="${'Professor Name: ' + professor.name}"></p>
+</div>
+
+<div th:if="${professor != null && professor.course != null && professor.course.size() > 0}">
+    <h2>Classes Taught</h2>
+    <table>
+        <tr>
+            <th>Course ID</th>
+            <th>Course Name</th>
+            <th>Course Code</th>
+        </tr>
+        <tr th:each="c : ${professor.course}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.courseName}"></td>
+            <td th:text="${c.courseCode}"></td>
+        </tr>
+    </table>
+</div>
+
+<div >
+    <h2>Students in Classes</h2>
+    <table>
+        <tr>
+            <th>Student ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Action</th>
+       <!--  </tr>
+        <tr th:each="p : ${professor.course}">
+        	<tr th:each="stu: ${course.students}">
+	            <td th:text="${stu.id}"></td>
+	            <td th:text="${stu.firstName}"></td>
+	            <td th:text="${stu.lastName}"></td>
+        </tr> -->
+    </table>
+</div>
+	
+</body>
+</html>

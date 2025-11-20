@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<link rel="stylesheet" type="text/css"  th:href="@{/css/addprof.css}"/>
+
+<title>Add Professor</title>
+</head>
+<body>
+		<h1>Add Professor</h1>
+		
+		<form th:action="@{/addp}" method="post" th:object="${professor}">
+		
+		Name:<input type="text" name="name" th:field="*{name}"/><br>
+		
+		<select th:field="*{course}">
+			<option th:each="c: *{course}" th:text="${c}" th:value="${c}"></option>
+		</select> <br>
+		<input type="submit" value="Add Professor"/>
+		</form>
+		
+		<a href="/addstudent">Add Student</a><br>
+		<a href="/addcourse">Add Course</a><br>
+		<a href="/view">View School Data</a>
+</body>
+</html>

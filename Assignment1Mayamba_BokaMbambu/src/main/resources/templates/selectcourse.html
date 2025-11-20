@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<link rel="stylesheet" type="text/css"  th:href="@{/css/selectcourse.css}"/>
+
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>Select Course</h1>
+	
+	
+	<div th:if="${course != null}">
+    <h2>Course Details</h2>
+    <p th:text="${'ID: ' + course.id}"></p>
+    <p th:text="${'Course Name: ' + course.courseName}"></p>
+    <p th:text="${'Course Code: ' + course.courseCode}"></p>
+</div>
+
+<div th:if="${course != null && course.professor != null}">
+    <h2>Professor</h2>
+    <p th:text="${'Professor: ' + course.professor.name}"></p>
+</div>
+
+<div th:if="${course != null && course.students != null && course.students.size() > 0}">
+    <h2>Students in Course</h2>
+    <table>
+        <tr>
+            <th>Student ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Action</th>
+        </tr>
+        <tr th:each="student : ${course.students}">
+            <td th:text="${student.id}"></td>
+            <td th:text="${student.firstName}"></td>
+            <td th:text="${student.lastName}"></td>
+            <td>
+                <a th:href="@{'/dropstudent/' + ${course.id} + '/' + ${student.id}}">DROP</a>
+            </td>
+        </tr>
+    </table>
+</div>
+	
+</body>
+</html>

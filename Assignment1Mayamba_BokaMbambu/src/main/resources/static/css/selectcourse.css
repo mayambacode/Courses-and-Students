@@ -1,0 +1,112 @@
+body {
+    font-family: 'Georgia', serif;
+    background-color: #f2e5d7;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.container {
+    text-align: center;
+    animation: fadeInUp 1s ease-in-out;
+}
+
+header {
+    background-color: #54494b;
+    color: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    animation: slideInDown 1s ease-in-out;
+}
+
+h1 {
+    margin: 0;
+}
+
+section {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.course-details h2,
+.professor-details h2,
+.students-list h2 {
+    color: #54494b;
+    border-bottom: 2px solid #54494b;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #54494b;
+    color: #fff;
+}
+
+.drop-link {
+    text-decoration: none;
+    color: #fff;
+    background-color: #e74c3c;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.drop-link:hover {
+    background-color: #c0392b;
+    transform: scale(1.05);
+}
+
+/* Keyframe animations */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
